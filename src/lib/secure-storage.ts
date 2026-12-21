@@ -1,11 +1,18 @@
 import * as SecureStore from 'expo-secure-store';
 
+import { config } from '@/lib/config';
 import type { Profile } from '@/lib/types';
+
+/**
+ * Sessão separada por servidor: um token emitido pelo servidor de desenvolvimento
+ * não é reaproveitado em produção (o app abre no login ao trocar de servidor).
+ */
+const serverKey = config.apiUrl.replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9._-]/g, '_');
 
 /** Chaves aceitas pelo SecureStore: alfanuméricos, ".", "-" e "_". */
 const KEYS = {
-  authToken: 'icppd.auth_token',
-  profile: 'icppd.profile',
+  authToken: `icppd.auth_token.${serverKey}`,
+  profile: `icppd.profile.${serverKey}`,
   pushToken: 'icppd.push_token',
 } as const;
 
