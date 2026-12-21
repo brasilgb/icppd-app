@@ -2,14 +2,14 @@
   "expo": {
     "name": "ICPPD Agenda",
     "slug": "icppd-agenda",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "icppd",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/images/icon.png",
-      "bundleIdentifier": "br.org.icppd.agenda",
+      "bundleIdentifier": "com.br.icppd.agenda",
       "config": {
         "usesNonExemptEncryption": false
       }
@@ -22,8 +22,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "br.org.icppd.agenda",
-      "versionCode": 1,
+      "package": "com.br.icppd.agenda",
+      "versionCode": 2,
       "permissions": [
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.REQUEST_INSTALL_PACKAGES"
@@ -55,6 +55,14 @@
           "icon": "./assets/images/notification-icon.png",
           "color": "#C99A3D",
           "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
         }
       ]
     ],
